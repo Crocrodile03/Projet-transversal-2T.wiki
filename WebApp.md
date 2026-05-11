@@ -1,29 +1,21 @@
 # # Description :
 
-La webapp va récuperer des logs qui viennent du serveur relié aux detecteurs de mouvement et pourra les traiter de manière dynamique.
+La webapp va récupérer des logs qui viennent du serveur relié aux détecteurs de mouvement et pourra les traiter de manière dynamique.
 
 # # Choix techniques :
 
-* * Utilisation d'une DB
+* Utilisation DB pour le stockage des logs et des utilisateurs
 
-* * Typescript comme langage principale
+* Langage de programmation principalement utilisé: **_Typescript_**, **_CSS_**
 
-* * CSS pour l'affichage
-
-* * Bcrypt pour la sécu des mots de passe.
+* Utilisation de **_Argon2id_** pour la sécurité des mots de passe
 
 # # Fonctionnalités :
 
-* * Affichage des logs
+* Affichage de logs et triage de logs en fonctions de l'emplacement, du jour, de l'heure, des minutes, des secondes et du contexte spatio-temporelle _(Nous n'aurons qu'une seule zone et un seul capteur dans le cadre de notre projet mais nous allons mettre en place la possibilité d'en avoir plusieurs)_.
 
-* * Trier les logs en fonctions de emplacement, jour, heure, minutes, secondes et contexte spatio-temporelle.
+* Allumer/éteindre et ajouter/enlever les capteurs sélectionnés à partir d'un menu. _(Communication avec le pico)_
 
-* * Eteindre et allumer les dispositifs sélectionées à partir d'un menu. (Communication avec le pico)
+* Supporte plusieurs dispositifs simultanément
 
-* * Supporte plusieurs dispositifs simultanément
-
-* * Système de compte et login
-
-* * Creation d'un compte admin, via le PC admin.
-
-* * Suppression possible via le compte Admin
+* Système de compte et de login _(La création/suppression/modification d'un compte admin se fera via les PCs IT).
