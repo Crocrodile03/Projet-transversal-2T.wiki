@@ -314,7 +314,7 @@ Le bouton n'etait pas suffisament stable, nous avons utilisé un resistance de p
 MQTT est utile parce qu’il permet une communication légère, rapide et fiable. MQTT est idéal pour envoyer des données de capteurs ou recevoir des commandes, même sur un réseau limité.
 
 **code**
-python```
+```python
 import network
 import time
 from machine import Pin, time_pulse_us
