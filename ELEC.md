@@ -315,7 +315,7 @@ MQTT est utile parce qu’il permet une communication légère, rapide et fiable
 
 **code**
 
-`import network
+import network
 import time
 from machine import Pin, time_pulse_us
 from umqtt.simple import MQTTClient
@@ -394,6 +394,6 @@ while True:
         except:
             pass
             
-    time.sleep(0.5)`
+    time.sleep(0.5)
 
 
