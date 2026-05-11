@@ -5,7 +5,7 @@ Timothee
 Dimitro
 
 
-# ****Port d'un pico pi W****
+# ****PIN d'un pico pi W (Rappel)****
 
 <img width="272" height="407" alt="image" src="https://github.com/user-attachments/assets/226266d4-d2c8-4ade-a43d-8620aff6f243" />
 
