@@ -296,3 +296,25 @@ DATA pin GPIO26
 Nous avons choisit le capteur de distance HC04 a ultrasson, car c'est un capteur numerique qui est plus fiable que le capteur Sharp GP2Y0A21YK0F, qui est lui analogique et mesure moins loin.
 
 Le bouton n'etait pas suffisament stable, nous avons utilisé un resistance de pull-up - le bouton est devenu tres fiable ; nous avons fait le choix de connecter le bouton d'un gpio vers un gpio.
+
+
+
+
+
+
+
+
+
+
+
+# ****Objectif 7 : Ajourt du MQTT****
+
+**Utilite**
+
+MQTT est utile parce qu’il permet une communication légère, rapide et fiable entre appareils. Ce protocole est idéal pour envoyer des données de capteurs ou recevoir des commandes, même sur un réseau limité.
+
+**code**
+
+
+
+
