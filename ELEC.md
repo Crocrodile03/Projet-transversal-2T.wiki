@@ -81,5 +81,141 @@ Dimitro
 
 ****Ajout login WIFI (Partage de co)**** : 
 
+**On ne branche rien en plus, on ajoute le wifi du pico pi**
 
+ATTENTION DU FAIT DE LA PUISSANCE FAIBLE DU PROCESEUR LA LED PEUT CLIGNITER DE MANI2RE ALEATOIRE SI ON APPUI PENDNAT QUE LE PICO PI ENVOI LES DONNEES EN WIFI
+
+**Code**
+
+     import network
+     import socket
+     import time
+     from machine import Pin
+
+     # --- Config Wi-Fi ---
+     SSID = "0001"
+     PASSWORD = "00000001"
+
+     # On garde tes paramètres exacts
+     led = Pin(0, Pin.OUT)
+     button = Pin(14, Pin.IN)
+
+     # 1. Connexion au Wi-Fi
+     wlan = network.WLAN(network.STA_IF)
+     wlan.active(True)
+     wlan.connect(SSID, PASSWORD)
+
+     print("Connexion au Wi-Fi...")
+     while not wlan.isconnected():
+         time.sleep(0.5)
+
+     ip = wlan.ifconfig()[0]
+     print(f"Connecté ! Adresse IP : http://{ip}")
+
+     # 2. Setup du serveur
+     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+     s.bind(('', 80))
+     s.listen(5)
+     s.settimeout(0.1) # Permet de ne pas bloquer ta boucle "while True"
+
+     print("Programme prêt !")
+
+     while True:
+         # --- TON CODE EXACT (ZERO PB) ---
+        if button.value() == 1:
+             # print("Bouton appuyé !") # Optionnel : peut ralentir un peu le web
+             led.value(0) 
+             etat_bouton = "APPUYE"
+         else:
+             led.value(1) 
+             etat_bouton = "RELACHE"
+
+         # --- PARTIE RESEAU (S'adapte à ton code) ---
+         try:
+             try:
+                 client, addr = s.accept()
+             except OSError:
+                 continue # Personne ne se connecte, on retourne direct au bouton
+
+             request = client.recv(1024)
+        
+             # Envoi de la page avec rafraîchissement auto toutes les 2 secondes
+             html = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
+             html += "<html><head><meta http-equiv='refresh' content='2'></head>"
+             html += f"<body><h1>Etat du bouton : {etat_bouton}</h1>"
+             html += "<p>La page s'actualise toute seule.</p></body></html>"
+        
+             client.send(html)
+             client.close()
+         except:
+             if 'client' in locals():
+                 client.close()
+
+
+
+
+
+
+
+# ****Objectif 4 : Test d'un capteur a ultrasson HC04****
+
+****Branchement**** : 
+
+Vcc pin 36 
+
+Gnd pin 3
+
+Trig gp15
+
+Echo gp14
+
+**Objectif afficher la distace dans la consol de thony**
+
+<img width="497" height="96" alt="image" src="https://github.com/user-attachments/assets/b0102bb2-dc35-4279-ac9c-4e35ea3d4ae4" />
+
+
+**Code**
+
+     import machine
+     import utime
+
+     # Configuration des broches
+     trig = machine.Pin(15, machine.Pin.OUT)
+     echo = machine.Pin(14, machine.Pin.IN)
+
+     def get_distance():
+         # 1. On s'assure que le Trig est bas
+         trig.low()
+         utime.sleep_us(2)
+    
+         # 2. On envoie une impulsion de 10 microsecondes
+         trig.high()
+         utime.sleep_us(10)
+         trig.low()
+    
+         # 3. On attend que l'Echo passe à l'état haut (début du signal)
+         while echo.value() == 0:
+             signaloff = utime.ticks_us()
+        
+         # 4. On attend que l'Echo repasse à l'état bas (fin du signal)
+         while echo.value() == 1:
+             signalon = utime.ticks_us()
+    
+         # 5. Calcul de la durée du trajet
+         timepassed = signalon - signaloff
+    
+         # 6. Calcul de la distance (vitesse du son : 343 m/s ou 0.0343 cm/us)
+         # On divise par 2 car le son fait l'aller-retour
+         distance = (timepassed * 0.0343) / 2
+    
+         return distance
+
+     # Boucle principale
+     while True:
+         dist = get_distance()
+         print("Distance : {:.2f} cm".format(dist))
+         utime.sleep(1)
+
+<img width="423" height="436" alt="image" src="https://github.com/user-attachments/assets/78364b6f-b9c0-404b-bf93-6ce06f58d883" />
 
