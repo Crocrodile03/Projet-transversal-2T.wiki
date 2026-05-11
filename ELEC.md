@@ -295,4 +295,4 @@ DATA pin GPIO26
 
 Nous avons choisit le capteur de distance HC04 a ultrasson, car c'est un capteur numerique qui est plus fiable que le capteur Sharp GP2Y0A21YK0F, qui est lui analogique et mesure moins loin.
 
-Pour avoir un bouton plus fiable, nous avons fait le choix de connecter le bouton d'un gpio vers un gpio, et la le bouton est devenu tres fiable.
+Le bouton n'etait pas suffisament stable, nous avons utilisé un resistance de pull-up - le bouton est devenu tres fiable ; nous avons fait le choix de connecter le bouton d'un gpio vers un gpio.
