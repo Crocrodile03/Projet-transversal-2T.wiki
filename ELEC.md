@@ -291,7 +291,7 @@ DATA pin GPIO26
 
 
 
-# ****Objectif 6 : Choix duc apteur de distance****
+# ****Objectif 6 : Choix du capteur de distance****
 
 Nous avons choisit le capteur de distance HC04 a ultrasson, car c'est un capteur numerique qui est plus fiable que le capteur Sharp GP2Y0A21YK0F, qui est lui analogique et mesure moins loin.
 
