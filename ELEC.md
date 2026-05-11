@@ -313,6 +313,13 @@ Le bouton n'etait pas suffisament stable, nous avons utilisé un resistance de p
 
 MQTT est utile parce qu’il permet une communication légère, rapide et fiable. MQTT est idéal pour envoyer des données de capteurs ou recevoir des commandes, même sur un réseau limité.
 
+Le Raspberry Pi Pico W envoie les données (bouton, distance) via le Wi‑Fi vers l’ordinateur. Celui‑ci utilise MQTT pour recevoir, organiser et traiter ces informations en temps réel.
+
+
+**Branchements**
+
+La sonde ultra-sons est bronchee sur GPIO 14 & 15, VCC 3,3V et GND; la boutton est bronchee sur GPIO 1 et utilise GPIO 2 comme un VCC avec un resistance de pull-down. 
+
 **code**
 ```python
 import network
@@ -396,4 +403,10 @@ while True:
             
     time.sleep(0.5)
 ```
+
+
+<img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
+
+
+
 
