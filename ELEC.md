@@ -407,7 +407,7 @@ while True:
 
 <img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
 
-#****Objectif 8 : Logique appropriée du bouton****
+# ****Objectif 8 : Logique appropriée du bouton****
 
 **Nouvelle logique**
 
