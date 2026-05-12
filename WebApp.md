@@ -1,8 +1,8 @@
-# # Description :
+# Description :
 
 La webapp va récupérer des logs qui viennent du serveur relié aux détecteurs de mouvement et pourra les traiter de manière dynamique.
 
-# # Choix techniques :
+# Choix techniques :
 
 * Utilisation DB pour le stockage des logs et des utilisateurs
 
@@ -10,7 +10,7 @@ La webapp va récupérer des logs qui viennent du serveur relié aux détecteurs
 
 * Utilisation de **_Argon2id_** pour la sécurité des mots de passe
 
-# # Fonctionnalités :
+# Fonctionnalités :
 
 * Affichage de logs et triage de logs en fonctions de l'emplacement, du jour, de l'heure, des minutes, des secondes et du contexte spatio-temporelle _(Nous n'aurons qu'une seule zone et un seul capteur dans le cadre de notre projet mais nous allons mettre en place la possibilité d'en avoir plusieurs)_.
 
