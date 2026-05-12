@@ -58,13 +58,11 @@
 |---|---|
 | **Hostname** | `[nom-hyperviseur]` |
 | **Constructeur / Modèle** | [Dell / HPE / Supermicro / ...] |
-| **CPU** | [ex. Intel Xeon E5-2690 v4 – 14 cores] |
-| **RAM** | [ex. 128 GB DDR4 ECC] |
-| **Stockage** | [ex. 2× 1 TB SSD NVMe RAID-1 + 4× 4 TB HDD RAID-10] |
+| **CPU** | [AMD Ryzen 9 7945HX] |
+| **RAM** | [29 GB] |
+| **Stockage** | [1× 93 GB] |
 | **Réseau** | [ex. 2× 10 GbE Intel X550] |
-| **Alimentation** | [ex. 2× 750 W redondantes] |
-| **Localisation** | [Datacenter, Rack, Unité] |
-| **Hyperviseur** | Proxmox VE `8.x` — [URL: https://[ip]:8006] |
+| **Hyperviseur** | Proxmox VE `9.1.1` — [URL: https://[ip]:8006] |
 | **Accès** | HTTPS + 2FA / VPN requis |
  
 ---
@@ -84,17 +82,17 @@
 ## Détail des VPS
  
 <details>
-<summary><strong>VM 100 — vps-web-01</strong> · Serveur Web / Frontend</summary>
+<summary><strong>VM 100 — Adguard et </strong></summary>
 ### Caractéristiques
  
 | | |
 |---|---|
-| **OS** | Ubuntu 22.04 LTS |
+| **OS** | Linux 6.17.2-1-pve |
 | **IP** | `10.10.0.10` |
 | **vCPU / RAM** | 2 / 4 GB |
 | **Disque** | 40 GB SSD |
 | **Passerelle** | `10.10.0.1` |
-| **DNS** | `1.1.1.1`, `8.8.8.8` |
+| **DNS** | `1.1.1.1` |
  
 ### Services
  
@@ -105,7 +103,7 @@
 ### Accès
  
 ```bash
-ssh admin@10.10.0.10 -p [port] -i ~/.ssh/id_rsa_infra
+ssh admin@10.1.10.10 -p [port] -i ~/.ssh/id_rsa_infra
 ```
  
 ### Notes
