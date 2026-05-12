@@ -5,7 +5,7 @@
 
 ## ****Schema electronique****
 
-<img width="848" height="576" alt="image" src="https://github.com/user-attachments/assets/56915597-2fef-4afe-a7a2-1a582b5721f7" />
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/b1dbae38-8833-4fc9-b464-aace91ca307b" />
 
 ## ****Objectif 1 : Clignoter une led sur pico pi W****
 
