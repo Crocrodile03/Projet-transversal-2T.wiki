@@ -351,129 +351,104 @@ while True:
 
 <img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
 
-## ****Objectif 8 : Logique appropriée du bouton****
+## ****Objectif 8 : Controler LED en distnace****
 
-**Nouvelle logique**
-
-Le bouton fonctionne comme un tumbler d'état - chaque clic change l'état (ON -> OF -> ON, etc.).
-
-**Changement mineur de HTML**
-
-Ce changement permet de rafraîchir la page moins violemment - la page est plus rapide et plus stable.
+Le LED peut être contrôlé via Wi-Fi par un ordinateur.
 
 **Code**
 
 ```python
-import network
-import socket
-import time
-from machine import Pin, time_pulse_us
+import tkinter as tk
+from tkinter import ttk
+import threading
+import paho.mqtt.client as mqtt
+import sys
 
-# --- CONFIGURATION ---
-SSID = "Linksys08470"
-PASSWORD = "scqx3iiphv"
+MQTT_PORT = 1883
+TOPICS = ["pico/distance", "pico/bouton"]
+mqtt_client = None
 
-led = Pin(0, Pin.OUT)
-button = Pin(1, Pin.IN, Pin.PULL_UP)
-etat_boutton=1
+# ---------------- LOG ----------------
+def log_out(text: str):
+    sys.stdout.write(text)
+    sys.stdout.flush()
+    log.after(0, lambda: (log.insert("end", text), log.see("end")))
 
-# Capteur de distance HC-SR04
-trig = Pin(14, Pin.OUT)
-echo = Pin(15, Pin.IN)
-
-def get_distance():
-    trig.low()
-    time.sleep_us(2)
-    trig.high()
-    time.sleep_us(10)
-    trig.low()
-    
-    duree = time_pulse_us(echo, 1, 30000)
-    if duree < 0:
-        return 0
-    distance = (duree * 0.0343) / 2
-    return round(distance, 1)
-
-wlan = network.WLAN(network.STA_IF)
-wlan.active(True)
-wlan.connect(SSID, PASSWORD)
-
-while not wlan.isconnected():
-    time.sleep(0.5)
-
-ip = wlan.ifconfig()[0]
-print(f"Connecté ! http://{ip}")
-
-s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-s.bind(('', 80))
-s.listen(5)
-s.settimeout(0.1)
-
-while True:
-    # Logique Bouton & LED
-    valeur_bouton = button.value()
-    if valeur_bouton == 0:
-        etat_boutton*=-1
-    if etat_boutton==1:
-        led.value(1)
-        etat = "ON"
+# ---------------- MQTT CALLBACKS ----------------
+def on_mqtt_connect(client, userdata, flags, rc):
+    if rc == 0:
+        log_out("MQTT connected\nSubscribing:\n")
+        for t in TOPICS:
+            log_out(f"  - {t}\n")
+            client.subscribe(t)
     else:
-        led.value(0)
-        etat = "OFF" 
+        log_out(f"/!\\ MQTT connection failed: {rc}\n")
 
-    # Lecture Distance
-    dist = get_distance()
+def on_mqtt_message(client, userdata, msg):
+    payload = msg.payload.decode(errors="ignore")
+    log_out(f"[MQTT] {msg.topic}: {payload}\n")
 
-    try:
-        try:
-            client, addr = s.accept()
-        except OSError:
-            continue
+# ---------------- MQTT START ----------------
+def start_mqtt(ip: str):
+    global mqtt_client
+    mqtt_client = mqtt.Client(protocol=mqtt.MQTTv311, transport="tcp")
+    mqtt_client.on_connect = on_mqtt_connect
+    mqtt_client.on_message = on_mqtt_message
 
-        request = client.recv(1024)
-        
-        response = "HTTP/1.1 200 OK\r\n"
-        response += "Content-Type: text/html\r\n"
-        response += "Cache-Control: no-cache\r\n"
-        response += "Connection: close\r\n\r\n"
-        
-        html = f"""
-        <html>
-            <head>
-                <script>
-                setInterval(() => {{
-                    fetch("/")
-                        .then(r => r.text())
-                        .then(html => {{
-                            const doc = new DOMParser().parseFromString(html, "text/html");
-                            document.getElementById("etat").innerHTML =
-                                doc.getElementById("etat").innerHTML;
-                            document.getElementById("dist").innerHTML =
-                                doc.getElementById("dist").innerHTML;
-                        }});
-                }}, 1000);
-                </script>
-            </head>
+    log_out(f"Connecting to MQTT broker at {ip}:{MQTT_PORT}...\n")
+    mqtt_client.connect(ip, MQTT_PORT, 60)
+    threading.Thread(target=mqtt_client.loop_forever, daemon=True).start()
 
-            <body style='font-family: Arial; text-align: center;'>
-                <h1>Tableau de bord Pico W</h1>
+# ---------------- MQTT PUBLISH ----------------
+def send_led(state: str):
+    if mqtt_client:
+        mqtt_client.publish("pico/led", state)
+        log_out(f"[MQTT] Sent pico/led → {state}\n")
+    else:
+        log_out("/!\\ MQTT not connected\n")
 
-                <p style='font-size: 20px;'>
-                    Bouton : <strong id="etat">{etat}</strong>
-                </p>
+# ---------------- GUI ----------------
+root = tk.Tk()
+root.title("::")
+root.geometry("300x300")
+root.configure(bg="#f0f0f0")
 
-                <div style='background: #f0f0f0; padding: 20px; border-radius: 10px; display: inline-block;'>
-                    <h2>Distance mesuree</h2>
-                    <p style='font-size: 40px; color: blue;' id="dist">{dist} cm</p>
-                </div>
-            </body>
-        </html>
-        """
-        
-        client.send(response + html)
-        client.close()
-    except:
-        if 'client' in locals(): 
-            client.close()
+top = ttk.Frame(root)
+top.pack(padx=10, pady=10, fill="x")
+
+ttk.Label(top, text="IP:").pack(side="left", padx=(0, 6))
+ip_var = tk.StringVar()
+ttk.Entry(top, textvariable=ip_var, width=16).pack(side="left", padx=(0, 6))
+
+def connect_mqtt():
+    ip = ip_var.get().strip()
+    if ip:
+        start_mqtt(ip)
+    else:
+        log_out("/!\\ No IP entered\n")
+
+ttk.Button(top, text="Connect", command=connect_mqtt).pack(side="left")
+
+# ---------------- LED TOGGLE ----------------
+toggle_state = False
+def toggle_led():
+    global toggle_state
+    toggle_state = not toggle_state
+    state = "OFF" if toggle_state else "ON"
+    btn_toggle.config(text=state)
+    log_out(f"LED → {state}\n")
+    send_led(state)
+
+btn_toggle = ttk.Button(top, text="ON", command=toggle_led)
+btn_toggle.pack(side="left", padx=(10, 0))
+
+# ---------------- LOG FIELD ----------------
+log_frame = ttk.Frame(root)
+log_frame.pack(padx=10, pady=(5, 10), fill="both", expand=True)
+
+log = tk.Text(log_frame, wrap="word", font=("IBM Plex Mono", 11), height=10)
+log.pack(fill="both", expand=True)
+log.insert("end", "::\n")
+
+root.mainloop()
 ```
