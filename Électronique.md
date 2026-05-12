@@ -1,18 +1,12 @@
-## **Partie ELEC**
-
-Timothee
-
-Dmytro
-
-
-# ****PIN d'un pico pi W (Rappel)****
+# **Partie électronique**
+## ****PIN d'un pico pi W (Rappel)****
 
 <img width="272" height="407" alt="image" src="https://github.com/user-attachments/assets/226266d4-d2c8-4ade-a43d-8620aff6f243" />
 
 
-# ****Objectif 1 : Clignoter une led sur pico pi W****
+## ****Objectif 1 : Clignoter une led sur pico pi W****
 
-****Branchement**** : GPI00 --> LED --> RESSISTANCE --> GND
+****Branchement**** : GPI00 --> LED --> RÉSISTANCE --> GND
 
 **Code**
 
@@ -27,20 +21,11 @@ Dmytro
          time.sleep(0.5) # Attend 500ms
 
 
-****Image teste****
+****Image test****
 
 <img width="368" height="491" alt="image" src="https://github.com/user-attachments/assets/9c24efb0-ee63-4c22-8da4-304f14270d12" />
 
-
-
-
-
-
-
-
-
-
-# ****Objectif 2 : Clignoter une led en fonction du bouton sur pico pi W****
+## ****Objectif 2 : Clignoter une led en fonction du bouton sur pico pi W****
 
 ****Branchement**** : GP14 --> Buton -->  GND
 
@@ -69,21 +54,13 @@ Dmytro
 
 <img width="286" height="287" alt="image" src="https://github.com/user-attachments/assets/25cdb3b3-1e56-4354-9e4d-4a6a387b0dcb" />
 
+## ****Objectif 3 : Clignoter une led en fonction du bouton et afficher les résultats sur un site sur le pico pi en Wifi****
 
-
-
-
-
-
-
-
-# ****Objectif 3 : Clignoter une led en focntion du bouton et afficher les resultat sur un site sur le pico pi en Wifi****
-
-****Ajout login WIFI (Partage de co)**** : 
+****Ajout login WIFI (Partage de connexion)**** : 
 
 **On ne branche rien en plus, on ajoute le wifi du pico pi**
 
-ATTENTION DU FAIT DE LA PUISSANCE FAIBLE DU PROCESEUR LA LED PEUT CLIGNITER DE MANI2RE ALEATOIRE SI ON APPUI PENDNAT QUE LE PICO PI ENVOI LES DONNEES EN WIFI
+_ATTENTION DU FAIT DE LA PUISSANCE FAIBLE DU PROCESSEUR LA LED PEUT CLIGNOTER DE MANIÈRE ALÉATOIRE SI ON APPUI PENDANT QUE LE PICO PI ENVOI LES DONNÉES EN WIFI_
 
 **Code**
 
@@ -158,7 +135,7 @@ ATTENTION DU FAIT DE LA PUISSANCE FAIBLE DU PROCESEUR LA LED PEUT CLIGNITER DE M
 
 
 
-# ****Objectif 4 : Test d'un capteur a ultrasson HC04****
+# ****Objectif 4 : Test d'un capteur à ultrason HC04****
 
 ****Branchement**** : 
 
@@ -170,7 +147,7 @@ Trig gp15
 
 Echo gp14
 
-**Objectif afficher la distace dans la consol de thony**
+**Objectif afficher la distance dans la console de thony**
 
 <img width="497" height="96" alt="image" src="https://github.com/user-attachments/assets/b0102bb2-dc35-4279-ac9c-4e35ea3d4ae4" />
 
@@ -219,17 +196,7 @@ Echo gp14
 
 <img width="423" height="436" alt="image" src="https://github.com/user-attachments/assets/78364b6f-b9c0-404b-bf93-6ce06f58d883" />
 
-
-
-
-
-
-
-
-
-
-
-# ****Objectif 5 : Test d'un capteur distance Sharp GP2Y0A21YK0F****
+## ****Objectif 5 : Test d'un capteur distance Sharp GP2Y0A21YK0F****
 
 ****Branchement**** : 
 
@@ -279,37 +246,15 @@ DATA pin GPIO26
 
 <img width="363" height="512" alt="image" src="https://github.com/user-attachments/assets/5aab7ec5-c887-4900-a0e4-cbc05385e3e2" />
 
+## ****Objectif 6 : Choix du capteur de distance****
 
+Nous avons choisit le capteur de distance HC04 a ultrason, car c'est un capteur numérique qui est plus fiable que le capteur Sharp GP2Y0A21YK0F, qui est lui analogique et mesure moins loin.
 
+Le bouton n'était pas suffisamment stable, nous avons utilisé un résistance de pull-up - le bouton est devenu très fiable ; nous avons fait le choix de connecter le bouton d'un gpio vers un gpio.
 
+## ****Objectif 7 : Ajourt du MQTT****
 
-
-
-
-
-
-
-
-
-# ****Objectif 6 : Choix du capteur de distance****
-
-Nous avons choisit le capteur de distance HC04 a ultrasson, car c'est un capteur numerique qui est plus fiable que le capteur Sharp GP2Y0A21YK0F, qui est lui analogique et mesure moins loin.
-
-Le bouton n'etait pas suffisament stable, nous avons utilisé un resistance de pull-up - le bouton est devenu tres fiable ; nous avons fait le choix de connecter le bouton d'un gpio vers un gpio.
-
-
-
-
-
-
-
-
-
-
-
-# ****Objectif 7 : Ajourt du MQTT****
-
-**Utilite**
+**Utilité**
 
 MQTT est utile parce qu’il permet une communication légère, rapide et fiable. MQTT est idéal pour envoyer des données de capteurs ou recevoir des commandes, même sur un réseau limité.
 
@@ -318,7 +263,7 @@ Le Raspberry Pi Pico W envoie les données (bouton, distance) via le Wi‑Fi ver
 
 **Branchements**
 
-La sonde ultra-sons est bronchee sur GPIO 14 & 15, VCC 3,3V et GND; la boutton est bronchee sur GPIO 1 et utilise GPIO 2 comme un VCC avec un resistance de pull-down. 
+La sonde ultra-sons est branchée sur GPIO 14 & 15, VCC 3,3V et GND; le bouton est branchée sur GPIO 1 et utilise GPIO 2 comme un VCC avec un résistance de pull-down. 
 
 **code**
 ```python
@@ -404,10 +349,9 @@ while True:
     time.sleep(0.5)
 ```
 
-
 <img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
 
-# ****Objectif 8 : Logique appropriée du bouton****
+## ****Objectif 8 : Logique appropriée du bouton****
 
 **Nouvelle logique**
 
