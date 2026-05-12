@@ -1,6 +1,6 @@
-# Infrastructure — [Nom du projet]
+# Infrastructure — Project Transversal Groupe A
  
-> Documentation technique de l'infrastructure. Dernière mise à jour : <!-- date -->
+> Documentation technique de l'infrastructure. Dernière mise à jour : 12-05-2026
  
 ---
  
@@ -22,7 +22,7 @@
 Internet
     │
     ▼
-[ Cloudflare / Reverse Proxy ]
+[ Reverse Proxy ]
     │
     ├──▶ [ VPS manager1 ] — Swarm Manager / NS / ...
     ├──▶ [ VPS worker1  ] — Worker
@@ -48,7 +48,7 @@ ssh debian@1.2.3.4    # manager1
 ssh debian@1.2.3.5    # worker1
 ```
  
-> 🔑 Les clés SSH sont dans le coffre-fort (Bitwarden / Vault / ...).
+> Les clés SSH sont dans le coffre-fort (Bitwarden / Vault / ...).
  
 ---
  
