@@ -1,8 +1,11 @@
 # **Partie électronique**
-## ****PIN d'un pico pi W (Rappel)****
+## ****PINs d'un pico pi W (Rappel)****
 
 <img width="272" height="407" alt="image" src="https://github.com/user-attachments/assets/226266d4-d2c8-4ade-a43d-8620aff6f243" />
 
+## ****Schema electronique****
+
+<img width="848" height="576" alt="image" src="https://github.com/user-attachments/assets/56915597-2fef-4afe-a7a2-1a582b5721f7" />
 
 ## ****Objectif 1 : Clignoter une led sur pico pi W****
 
