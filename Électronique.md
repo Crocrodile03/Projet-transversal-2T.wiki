@@ -355,7 +355,7 @@ while True:
 
 Le LED peut être contrôlé via Wi-Fi par un ordinateur.
 
-**Code**
+**Code e><terne**
 
 ```python
 import tkinter as tk
