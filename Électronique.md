@@ -1,7 +1,7 @@
 # **Partie électronique**
 ## ****PINs d'un pico pi W (Rappel)****
 
-<img width="272" height="407" alt="image" src="https://github.com/user-attachments/assets/226266d4-d2c8-4ade-a43d-8620aff6f243" />
+<img width="900" height="930" alt="image" src="https://github.com/user-attachments/assets/6d4d6be0-43e3-4935-a78c-d5d4eacf0887" />
 
 ## ****Schema electronique****
 
