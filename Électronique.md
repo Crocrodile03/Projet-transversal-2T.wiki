@@ -255,7 +255,7 @@ Nous avons choisit le capteur de distance HC04 a ultrason, car c'est un capteur 
 
 Le bouton n'était pas suffisamment stable, nous avons utilisé un résistance de pull-up - le bouton est devenu très fiable ; nous avons fait le choix de connecter le bouton d'un gpio vers un gpio.
 
-## ****Objectif 7 : Ajourt du MQTT****
+## ****Objectif 7 : Ajout du MQTT****
 
 **Utilité**
 
@@ -354,7 +354,7 @@ while True:
 
 <img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
 
-## ****Objectif 8 : Controler LED en distnace****
+## ****Objectif 8 : Contrôler LED par un ordinateur en distnace****
 
 Le LED peut être contrôlé via Wi-Fi par un ordinateur.
 
