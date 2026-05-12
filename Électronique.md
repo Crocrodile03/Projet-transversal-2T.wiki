@@ -554,7 +554,7 @@ log.insert("end", "::\n")
 root.mainloop()
 ```
 
-# ****Objectif 9 : marge de detection de mouvement****
+## ****Objectif 9 : marge de detection de mouvement****
 
 La sonde de distance a une marge de 8cm, qui la permets de ne pas enregistrer des changements insuffisantes.
 
