@@ -1,4 +1,4 @@
-**# ### ## Petit Feedback : **
+Petit Feedback :
 
 Le projet a permis à toute l’équipe de mieux comprendre et découvrir le fonctionnement global d’un système complet. Cependant, le temps pour réaliser le projet était juste.
 
