@@ -3,7 +3,7 @@
 |nom|adresse|
 |---|---|
 |Kea (DHCP)|10.1.20.16|
-|Bind9 (DNS)|10.1.20.|
+|Adguard (DNS)|10.1.30.120|
 |Bastion|10.1.20.120|
 |NTP|10.1.20.117|
 |ngnix|10.1.30.100|
