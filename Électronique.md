@@ -70,76 +70,72 @@ _ATTENTION DU FAIT DE LA PUISSANCE FAIBLE DU PROCESSEUR LA LED PEUT CLIGNOTER DE
 
 **Code**
 
-     import network
-     import socket
-     import time
-     from machine import Pin
+```python
+import network
+import socket
+import time
+from machine import Pin
 
-     # --- Config Wi-Fi ---
-     SSID = "0001"
-     PASSWORD = "00000001"
+# --- Config Wi-Fi ---
+SSID = "0001"
+PASSWORD = "00000001"
 
-     # On garde tes paramètres exacts
-     led = Pin(0, Pin.OUT)
-     button = Pin(14, Pin.IN)
+# On garde tes paramètres exacts
+led = Pin(0, Pin.OUT)
+button = Pin(14, Pin.IN)
 
-     # 1. Connexion au Wi-Fi
-     wlan = network.WLAN(network.STA_IF)
-     wlan.active(True)
-     wlan.connect(SSID, PASSWORD)
+# 1. Connexion au Wi-Fi
+wlan = network.WLAN(network.STA_IF)
+wlan.active(True)
+wlan.connect(SSID, PASSWORD)
 
-     print("Connexion au Wi-Fi...")
-     while not wlan.isconnected():
-         time.sleep(0.5)
+print("Connexion au Wi-Fi...")
+while not wlan.isconnected():
+    time.sleep(0.5)
 
-     ip = wlan.ifconfig()[0]
-     print(f"Connecté ! Adresse IP : http://{ip}")
+ip = wlan.ifconfig()[0]
+print(f"Connecté ! Adresse IP : http://{ip}")
 
-     # 2. Setup du serveur
-     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-     s.bind(('', 80))
-     s.listen(5)
-     s.settimeout(0.1) # Permet de ne pas bloquer ta boucle "while True"
+# 2. Setup du serveur
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(('', 80))
+s.listen(5)
+s.settimeout(0.1) # Permet de ne pas bloquer ta boucle "while True"
 
-     print("Programme prêt !")
+print("Programme prêt !")
 
-     while True:
-         # --- TON CODE EXACT (ZERO PB) ---
-        if button.value() == 1:
-             # print("Bouton appuyé !") # Optionnel : peut ralentir un peu le web
-             led.value(0) 
-             etat_bouton = "APPUYE"
-         else:
-             led.value(1) 
-             etat_bouton = "RELACHE"
+while True:
+   # --- TON CODE EXACT (ZERO PB) ---
+   if button.value() == 1:
+        # print("Bouton appuyé !") # Optionnel : peut ralentir un peu le web
+        led.value(0) 
+        etat_bouton = "APPUYE"
+    else:
+        led.value(1) 
+        etat_bouton = "RELACHE"
 
-         # --- PARTIE RESEAU (S'adapte à ton code) ---
-         try:
-             try:
-                 client, addr = s.accept()
-             except OSError:
-                 continue # Personne ne se connecte, on retourne direct au bouton
+    # --- PARTIE RESEAU (S'adapte à ton code) ---
+    try:
+        try:
+            client, addr = s.accept()
+        except OSError:
+            continue # Personne ne se connecte, on retourne direct au bouton
 
-             request = client.recv(1024)
+        request = client.recv(1024)
         
-             # Envoi de la page avec rafraîchissement auto toutes les 2 secondes
-             html = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
-             html += "<html><head><meta http-equiv='refresh' content='2'></head>"
-             html += f"<body><h1>Etat du bouton : {etat_bouton}</h1>"
-             html += "<p>La page s'actualise toute seule.</p></body></html>"
+        # Envoi de la page avec rafraîchissement auto toutes les 2 secondes
+        html = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
+        html += "<html><head><meta http-equiv='refresh' content='2'></head>"
+        html += f"<body><h1>Etat du bouton : {etat_bouton}</h1>"
+        html += "<p>La page s'actualise toute seule.</p></body></html>"
         
-             client.send(html)
-             client.close()
-         except:
-             if 'client' in locals():
-                 client.close()
-
-
-
-
-
-
+        client.send(html)
+        client.close()
+    except:
+        if 'client' in locals():
+            client.close()
+```
 
 ## ****Objectif 4 : Test d'un capteur à ultrason HC04****
 
@@ -160,45 +156,47 @@ Echo gp14
 
 **Code**
 
-     import machine
-     import utime
+```python
+import machine
+import utime
 
-     # Configuration des broches
-     trig = machine.Pin(15, machine.Pin.OUT)
-     echo = machine.Pin(14, machine.Pin.IN)
+# Configuration des broches
+trig = machine.Pin(15, machine.Pin.OUT)
+echo = machine.Pin(14, machine.Pin.IN)
 
-     def get_distance():
-         # 1. On s'assure que le Trig est bas
-         trig.low()
-         utime.sleep_us(2)
+def get_distance():
+    # 1. On s'assure que le Trig est bas
+    trig.low()
+    utime.sleep_us(2)
     
-         # 2. On envoie une impulsion de 10 microsecondes
-         trig.high()
-         utime.sleep_us(10)
-         trig.low()
+    # 2. On envoie une impulsion de 10 microsecondes
+    trig.high()
+    utime.sleep_us(10)
+    trig.low()
     
-         # 3. On attend que l'Echo passe à l'état haut (début du signal)
-         while echo.value() == 0:
-             signaloff = utime.ticks_us()
+    # 3. On attend que l'Echo passe à l'état haut (début du signal)
+    while echo.value() == 0:
+        signaloff = utime.ticks_us()
         
-         # 4. On attend que l'Echo repasse à l'état bas (fin du signal)
-         while echo.value() == 1:
-             signalon = utime.ticks_us()
+    # 4. On attend que l'Echo repasse à l'état bas (fin du signal)
+    while echo.value() == 1:
+        signalon = utime.ticks_us()
     
-         # 5. Calcul de la durée du trajet
-         timepassed = signalon - signaloff
+    # 5. Calcul de la durée du trajet
+    timepassed = signalon - signaloff
     
-         # 6. Calcul de la distance (vitesse du son : 343 m/s ou 0.0343 cm/us)
-         # On divise par 2 car le son fait l'aller-retour
-         distance = (timepassed * 0.0343) / 2
+    # 6. Calcul de la distance (vitesse du son : 343 m/s ou 0.0343 cm/us)
+    # On divise par 2 car le son fait l'aller-retour
+    distance = (timepassed * 0.0343) / 2
     
-         return distance
+    return distance
 
-     # Boucle principale
-     while True:
-         dist = get_distance()
-         print("Distance : {:.2f} cm".format(dist))
-         utime.sleep(1)
+# Boucle principale
+while True:
+    dist = get_distance()
+    print("Distance : {:.2f} cm".format(dist))
+    utime.sleep(1)
+```
 
 <img width="423" height="436" alt="image" src="https://github.com/user-attachments/assets/78364b6f-b9c0-404b-bf93-6ce06f58d883" />
 
@@ -215,40 +213,41 @@ DATA pin GPIO26
 
 **Code**
 
+```python
+import machine
+import time
 
-     import machine
-     import time
+# Initialize ADC on Pin 26
+adc = machine.ADC(26)
 
-     # Initialize ADC on Pin 26
-     adc = machine.ADC(26)
+def get_distance():
+    # Read raw 16-bit value (0-65535)
+    raw_value = adc.read_u16()
+    
+    # Convert to voltage (Pico uses 3.3V reference)
+    voltage = raw_value * (3.3 / 65535)
+    
+    # Prevent division by zero if voltage is too low
+    if voltage < 0.4:
+        return "Out of range (Too far)"
+    
+    # Standard formula for GP2Y0A21: Distance(cm) = 27.86 / (voltage - 0.42)
+    # Note: These sensors are non-linear, so results are approximate.
+    distance_cm = 27.86 / (voltage - 0.1) 
+    
+    return round(distance_cm, 2)
 
-     def get_distance():
-         # Read raw 16-bit value (0-65535)
-         raw_value = adc.read_u16()
-    
-         # Convert to voltage (Pico uses 3.3V reference)
-         voltage = raw_value * (3.3 / 65535)
-    
-         # Prevent division by zero if voltage is too low
-         if voltage < 0.4:
-             return "Out of range (Too far)"
-    
-         # Standard formula for GP2Y0A21: Distance(cm) = 27.86 / (voltage - 0.42)
-         # Note: These sensors are non-linear, so results are approximate.
-         distance_cm = 27.86 / (voltage - 0.1) 
-    
-         return round(distance_cm, 2)
+print("Starting Distance Sensor...")
 
-     print("Starting Distance Sensor...")
-
-     while True:
-         dist = get_distance()
-         if isinstance(dist, float):
-             print(f"Distance: {dist} cm")
-         else:
-             print(dist)
+while True:
+    dist = get_distance()
+    if isinstance(dist, float):
+        print(f"Distance: {dist} cm")
+    else:
+        print(dist)
     
-         time.sleep(0.5)
+    time.sleep(0.5)
+```
 
 <img width="363" height="512" alt="image" src="https://github.com/user-attachments/assets/5aab7ec5-c887-4900-a0e4-cbc05385e3e2" />
 
@@ -357,7 +356,7 @@ while True:
 
 <img width="622" height="356" alt="image" src="https://github.com/user-attachments/assets/d1215d5d-093f-42b7-bd60-5fa4b06f7073" />
 
-## ****Objectif 8 : Contrôler LED par un ordinateur en distnace****
+## ****Objectif 8 : contrôler une LED à distance depuis un ordinateur****
 
 Le LED peut être contrôlé via Wi-Fi par un ordinateur.
 
@@ -557,7 +556,7 @@ log.insert("end", "::\n")
 root.mainloop()
 ```
 
-## ****Objectif 9 : marge de detection de mouvement****
+## ****Objectif 9 : Marge de détection du mouvement****
 
 La sonde de distance a une marge de 8cm, qui la permets de ne pas enregistrer des changements insuffisantes.
 
