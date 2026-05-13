@@ -5,7 +5,7 @@
 ![Dernière mise à jour](https://img.shields.io/badge/mise_à_jour-Mai_2026-blue?style=flat-square)
 ![Statut](https://img.shields.io/badge/statut-production-green?style=flat-square)
 ![Hyperviseur](https://img.shields.io/badge/hyperviseur-Proxmox_VE-orange?style=flat-square)
-![VPS](https://img.shields.io/badge/VPS-5_actifs-informational?style=flat-square)
+![VPS](https://img.shields.io/badge/VPS-2_actifs-informational?style=flat-square)
  
 ---
  
