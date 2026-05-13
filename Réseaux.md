@@ -2,7 +2,7 @@
 ## Table d'adressage
 |nom|adresse|
 |---|---|
-|Kea (DHCP)|10.1.20.116|
+|Kea (DHCP)|10.1.20.16|
 |Bind9 (DNS)|10.1.20.|
 |Bastion|10.1.20.120|
 |NTP|10.1.20.117|
@@ -60,11 +60,31 @@ Gateway 10.1.VLAN.254
   - ip address 10.1.40.254 255.255.255.0
 - interface Vlan100
   - ip address 10.1.100.254 255.255.255.0
-ip route 0.0.0.0 0.0.0.0 10.1.1.254
+- ip route 0.0.0.0 0.0.0.0 10.1.1.254
+- interface range fa0/5 - 6
+  - channel-group 1 mode active
+- interface range fa0/7 - 8
+  - channel-group 3 mode active
+- interface port-channel 1
+  - switchport mode trunk
+- interface port-channel 3
+  - switchport mode trunk
 ## Configuration des switchs
 - hostname SW-XX
 - ip domain name formation.lab
+- interface vlan 10
+  - ip address 10.1.10.254(-XX) 255.255.255.0
+  - ip helper-address 10.1.20.116 (ajout sur toute les interfaces vlan pour servir de relais ``DHCP`` et traverser les Vlans)
+- interface range f0/x - y
+  channel-group z mode active
+- interface port-channel z
+  - switchport mode trunk
+- spanning-tree vlan a,b,c root primary/secondary
+
 
 # Diagramme de flux
 Tout ce qui se trouve dans la DMZ ne peut pas en sortir.
 Le vlan IT a accès aux autres Vlans pour la configuration et le monitoring mais les autres Vlans n'ont pas droit de rentrer dedans.
+Nous avons crée des root primary/secondary différentes pour les différents Vlans pour étaler le trafic réseau
+
+
